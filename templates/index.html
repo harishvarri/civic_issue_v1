@@ -1,0 +1,179 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CivicDesk AI</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+width:420px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+margin-bottom:5px;
+}
+
+.subtitle{
+color:gray;
+font-size:14px;
+margin-bottom:20px;
+}
+
+.upload-box{
+border:2px dashed #ccc;
+padding:25px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.upload-box:hover{
+border-color:#4facfe;
+}
+
+input[type=file]{
+display:none;
+}
+
+.preview img{
+margin-top:15px;
+max-width:250px;
+border-radius:8px;
+}
+
+button{
+margin-top:20px;
+background:#4facfe;
+border:none;
+padding:12px 25px;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0099ff;
+}
+
+.result{
+margin-top:25px;
+padding:15px;
+background:#f2f2f2;
+border-radius:8px;
+}
+
+.loader{
+margin-top:15px;
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>CivicDesk AI</h1>
+<div class="subtitle">Detect civic issues from images</div>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label class="upload-box">
+
+Click to Upload Image
+
+<input type="file" name="image" id="imageInput" required>
+
+</label>
+
+<div class="preview" id="preview"></div>
+
+<button type="submit" onclick="showLoader()">Detect Issue</button>
+
+</form>
+
+<div class="loader" id="loader">
+Processing Image...
+</div>
+
+{% if result %}
+
+<div class="result">
+
+<h3>Detected Issue</h3>
+
+<p><b>{{ result }}</b></p>
+
+{% if confidence %}
+
+<p>Confidence: {{ (confidence*100)|round(2) }}%</p>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+const input = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+input.addEventListener("change", function(){
+
+preview.innerHTML="";
+
+const file = this.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload=function(e){
+
+const img=document.createElement("img");
+img.src=e.target.result;
+
+preview.appendChild(img);
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+function showLoader(){
+
+document.getElementById("loader").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+# 🔹 Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 🔹 Virtual environments
+venv/
+civicenv/
+.env/
+.env.*
+
+# 🔹 VS Code / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 🔹 OS files
+.DS_Store
+Thumbs.db
+
+# 🔹 Logs
+*.log
+
+# 🔹 Environment variables
+.env
+
+# 🔹 Model files (large files - optional but recommended)
+*.h5
+*.hdf5
+*.keras
+*.pt
+*.pth
+
+
+
+# 🔹 Static generated files (optional)
+static/uploads/
+static/tmp/
+
+# 🔹 Build / dist
+build/
+dist/
+*.egg-info/
+
+# 🔹 Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# 🔹 Temporary files
+*.tmp
+*.bak
