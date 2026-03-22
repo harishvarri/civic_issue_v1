@@ -49,3 +49,6 @@ dist/
 # 🔹 Temporary files
 *.tmp
 *.bak
+
+# 🔹 Datasets
+dataset/
