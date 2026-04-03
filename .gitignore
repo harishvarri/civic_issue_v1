@@ -1,53 +1,105 @@
-# 🔹 Python cache
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# 🔹 Virtual environments
+*.so
+.Python
+env/
 venv/
 civicenv/
-.env/
-.env.*
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
 
-# 🔹 VS Code / IDE
+# Virtual environments
+.venv
+.env
+.env.local
+.env.*.local
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
+.DS_Store
 
-# 🔹 OS files
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ML Model files (large)
+*.h5
+*.pkl
+*.joblib
+*.pth
+*.onnx
+
+# Data files
+dataset/
+*.csv
+*.xlsx
+*.xls
+data/
+*.zip
+
+# Logs
+*.log
+logs/
+
+# Generated files
+*.png
+dataset_distribution.png
+tf_out.txt
+tf_path.txt
+tf_ver.txt
+pip_list.txt
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Node modules
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.thumbs.db
 .DS_Store
 Thumbs.db
 
-# 🔹 Logs
-*.log
-
-# 🔹 Environment variables
-.env
-
-# 🔹 Model files (large files - optional but recommended)
-*.h5
-*.hdf5
-*.keras
-*.pt
-*.pth
-
-
-
-# 🔹 Static generated files (optional)
-static/uploads/
-static/tmp/
-
-# 🔹 Build / dist
-build/
-dist/
-*.egg-info/
-
-# 🔹 Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
-# 🔹 Temporary files
+# Temporary files
 *.tmp
+*.temp
+*.bak
+*.swp
+
+# Build outputs
+static/
+dist/
+build/
+
+# Uploads
+uploads/
 *.bak
 
 # 🔹 Datasets
